@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZOROL TIME — ZOROL Cup | Brawl Stars Tournament</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    :root {
+      --bg-main: #050806;
+      --bg-card: #0b110d;
+      --bg-card-hover: #101a13;
+      --neon: #00ff66;
+      --neon-dim: rgba(0, 255, 102, 0.14);
+      --neon-border: rgba(0, 255, 102, 0.35);
+      --neon-glow: 0 0 18px rgba(0, 255, 102, 0.45);
+      --text-main: #e8fff0;
+      --text-muted: #8ea896;
+      --accent-dark: #062111;
+      --gold: #ffd166;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.5;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(0, 255, 102, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 60%, rgba(0, 255, 102, 0.06) 0%, transparent 45%),
+        linear-gradient(rgba(0, 255, 102, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 102, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    h1, h2, h3, .brand, .btn, .badge, .stat-val {
+      font-family: 'Chakra Petch', sans-serif;
+      letter-spacing: 0.04em;
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5, 8, 6, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0, 255, 102, 0.2);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #00ff66, #008f39);
+      color: #041008;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      box-shadow: var(--neon-glow);
+    }
+
+    .brand span {
+      color: var(--neon);
+      text-shadow: 0 0 12px rgba(0, 255, 102, 0.6);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--neon);
+      text-shadow: 0 0 8px rgba(0, 255, 102, 0.5);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .auth-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px 5px 6px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--neon-border);
+      font-size: 0.84rem;
+      color: var(--text-main);
+    }
+
+    .user-chip img {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--neon);
+    }
+
+    .user-chip .user-name {
+      color: var(--neon);
+      font-weight: 600;
+      max-width: 140px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--neon);
+      color: #031107;
+      box-shadow: 0 0 20px rgba(0, 255, 102, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 28px rgba(0, 255, 102, 0.65);
+      background: #2bff80;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--neon);
+      border-color: var(--neon-border);
+    }
+
+    .btn-outline:hover {
+      background: var(--neon-dim);
+      border-color: var(--neon);
+      box-shadow: 0 0 15px rgba(0, 255, 102, 0.25);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.82rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 60px 0 44px;
+      text-align: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: var(--neon-dim);
+      border: 1px solid var(--neon-border);
+      color: var(--neon);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--neon);
+      box-shadow: 0 0 10px var(--neon);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 6vw, 4.1rem);
+      line-height: 1.08;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 .glow {
+      color: var(--neon);
+      text-shadow: 0 0 24px rgba(0, 255, 102, 0.55);
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: 0 auto 30px;
+      color: var(--text-muted);
+      font-size: clamp(1rem, 2.2vw, 1.15rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    /* Section */
+    section {
+      padding: 44px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 3.5vw, 2.15rem);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 28px;
+      background: var(--neon);
+      border-radius: 4px;
+      box-shadow: var(--neon-glow);
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Info Grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(0, 255, 102, 0.18);
+      border-radius: var(--radius);
+      padding: 22px;
+      transition: 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .info-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--neon), transparent);
+      opacity: 0.6;
+    }
+
+    .info-card:hover {
+      border-color: var(--neon);
+      transform: translateY(-4px);
+      background: var(--bg-card-hover);
+      box-shadow: 0 10px 30px rgba(0, 255, 102, 0.1);
+    }
+
+    .info-icon {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+
+    .info-card h3 {
+      font-size: 1.15rem;
+      color: var(--neon);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .info-card ul {
+      list-style: none;
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    .info-card ul li {
+      margin-bottom: 6px;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .info-card ul li::before {
+      content: "•";
+      color: var(--neon);
+      position: absolute;
+      left: 0;
+    }
+
+    .info-card p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    /* Profile & Poll Grid */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(0, 255, 102, 0.24);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .panel-header h3 {
+      font-size: 1.2rem;
+      color: var(--neon);
+      text-transform: uppercase;
+    }
+
+    .tag-pill {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--neon-dim);
+      border: 1px solid var(--neon-border);
+      color: var(--neon);
+      font-weight: 600;
+    }
+
+    .tag-pill.gold {
+      background: rgba(255, 209, 102, 0.14);
+      border-color: rgba(255, 209, 102, 0.45);
+      color: var(--gold);
+    }
+
+    .profile-preview {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(0, 255, 102, 0.05);
+      border: 1px solid rgba(0, 255, 102, 0.16);
+    }
+
+    .profile-avatar-lg {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: radial-gradient(circle at top, #00ff66 0%, #053318 100%);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      border: 1px solid var(--neon);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .profile-avatar-lg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #060b08;
+      border: 1px solid rgba(0, 255, 102, 0.25);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--neon);
+      box-shadow: 0 0 10px rgba(0, 255, 102, 0.22);
+    }
+
+    .status-note {
+      font-size: 0.84rem;
+      color: var(--neon);
+      min-height: 20px;
+    }
+
+    /* Poll Styles */
+    .poll-question {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .poll-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .poll-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .poll-option {
+      width: 100%;
+      text-align: left;
+      background: #070d09;
+      border: 1px solid rgba(0, 255, 102, 0.22);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .poll-option:hover {
+      border-color: var(--neon);
+      background: var(--bg-card-hover);
+    }
+
+    .poll-option.selected {
+      border-color: var(--neon);
+      box-shadow: 0 0 14px rgba(0, 255, 102, 0.22);
+    }
+
+    .poll-option-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .poll-percent {
+      color: var(--neon);
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .poll-bar-bg {
+      margin-top: 8px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+    }
+
+    .poll-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #00b84c, var(--neon));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+      box-shadow: 0 0 10px rgba(0, 255, 102, 0.5);
+    }
+
+    .poll-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 10px 20px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid rgba(0, 255, 102, 0.25);
+      color: var(--text-muted);
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      color: #031107;
+      background: var(--neon);
+      border-color: var(--neon);
+      box-shadow: 0 0 16px rgba(0, 255, 102, 0.4);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Team Cards */
+    .teams-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .team-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(0, 255, 102, 0.22);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: 0.25s;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .team-card:hover {
+      border-color: var(--neon);
+      box-shadow: 0 8px 28px rgba(0, 255, 102, 0.14);
+      transform: translateY(-3px);
+    }
+
+    .team-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .team-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #062814, #0d3f20);
+      border: 1px solid var(--neon);
+      display: grid;
+      place-items: center;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--neon);
+      box-shadow: inset 0 0 12px rgba(0, 255, 102, 0.25);
+      flex-shrink: 0;
+    }
+
+    .team-meta h3 {
+      font-size: 1.2rem;
+      color: #fff;
+    }
+
+    .team-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--neon);
+      background: var(--neon-dim);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-top: 3px;
+    }
+
+    .roster-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding-top: 12px;
+    }
+
+    .roster-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      background: rgba(255, 255, 255, 0.025);
+      padding: 7px 10px;
+      border-radius: 8px;
+    }
+
+    .roster-name {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .roster-role {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .roster-role.sub {
+      color: var(--gold);
+    }
+
+    /* Player Cards */
+    .players-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 18px;
+    }
+
+    .player-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(0, 255, 102, 0.22);
+      border-radius: var(--radius);
+      padding: 18px;
+      transition: 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .player-card:hover {
+      border-color: var(--neon);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 26px rgba(0, 255, 102, 0.14);
+    }
+
+    .player-card.custom-badge {
+      border-color: rgba(255, 209, 102, 0.55);
+      box-shadow: 0 0 18px rgba(255, 209, 102, 0.1);
+    }
+
+    .player-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .player-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: radial-gradient(circle at top, #00ff66 0%, #053318 100%);
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      border: 1px solid var(--neon-border);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .player-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .player-info h3 {
+      font-size: 1.1rem;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .player-team {
+      font-size: 0.8rem;
+      color: var(--neon);
+    }
+
+    .player-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .stat-box {
+      background: rgba(0, 255, 102, 0.05);
+      border: 1px solid rgba(0, 255, 102, 0.14);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .stat-val {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #fff;
+      margin-top: 2px;
+    }
+
+    .main-brawler {
+      margin-top: 12px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #081c0f;
+      border: 1px dashed rgba(0, 255, 102, 0.35);
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-muted);
+    }
+
+    .main-brawler b {
+      color: var(--neon);
+    }
+
+    /* CTA Banner */
+    .cta-banner {
+      background: linear-gradient(135deg, #071b0e 0%, #0b2e18 100%);
+      border: 1px solid var(--neon-border);
+      border-radius: 22px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 0 36px rgba(0, 255, 102, 0.1);
+      margin-top: 10px;
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .cta-banner p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 22px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(0, 255, 102, 0.18);
+      padding: 28px 0;
+      margin-top: 50px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    footer span {
+      color: var(--neon);
+      font-weight: 700;
+    }
+
+    @media (max-width: 780px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 44px 0 32px;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Навигация + Вход через Google -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <div class="brand-logo">Z</div>
+        ZOROL <span>TIME</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#format">Формат</a></li>
+        <li><a href="#profile-poll">Профиль и голос</a></li>
+        <li><a href="#teams">Команды и игроки</a></li>
+        <li><a href="#register">Регистрация</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="auth-box" id="authBox">
+          <div id="g_id_onload"
+               data-client_id="572793913050-bkuv2htkct8ve7fv8jbgb9foptsbg3r5.apps.googleusercontent.com"
+               data-callback="handleGoogleLogin"
+               data-auto_prompt="false">
+          </div>
+          <div class="g_id_signin"
+               data-type="standard"
+               data-theme="filled_black"
+               data-size="medium"
+               data-shape="pill"
+               data-text="signin_with">
+          </div>
+        </div>
+        <a href="#profile-poll" class="btn btn-outline btn-sm">Профиль</a>
+        <a href="#register" class="btn btn-primary btn-sm">Участвовать</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Главный экран / Анонс -->
+    <section class="hero container">
+      <div class="status-pill">
+        <span class="status-dot"></span> Регистрация открыта
+      </div>
+      <h1>🏆 <span class="glow">ZOROL Cup</span><br>Официальный анонс турнира!</h1>
+      <p>
+        Бойцы, готовы показать своё мастерство и побороться за крутые призы?
+        Объявляем регистрацию на <strong>ZOROL Cup</strong> открытой! Собирайте команду и докажите, кто здесь лучший!
+      </p>
+      <div class="hero-actions">
+        <a href="[Ссылка на форму регистрации]" target="_blank" rel="noopener noreferrer" class="btn btn-primary">🔗 Зарегистрировать команду</a>
+        <a href="#profile-poll" class="btn btn-outline">⭐ Голосовать за 500 звёзд</a>
+      </div>
+    </section>
+
+    <!-- Информация о турнире -->
+    <section id="format" class="container">
+      <div class="section-head">
+        <h2 class="section-title">Детали турнира</h2>
+        <span class="section-sub">Brawl Stars • Киберспортивный регламент</span>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-icon">📋</div>
+          <h3>Формат турнира</h3>
+          <ul>
+            <li><strong>Команды:</strong> 3 на 3 + 1 запасной игрок</li>
+            <li><strong>Режим:</strong> Power Match (драфт и баны бойцов)</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">🎁</div>
+          <h3>Призовой фонд</h3>
+          <ul>
+            <li>Уточняется</li>
+            <li>Ценные призы и внутриигровые награды</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">📅</div>
+          <h3>Важные даты</h3>
+          <ul>
+            <li><strong>Начало турнира:</strong> [Укажите дату]</li>
+            <li><strong>Окончание регистрации:</strong> [Укажите дату]</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">🔗</div>
+          <h3>Регистрация</h3>
+          <p style="margin-bottom: 12px;">
+            Заполните форму по ссылке ниже и следите за обновлениями в канале!
+          </p>
+          <a href="[Ссылка на форму регистрации]" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Открыть форму →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Профиль игрока и Голосование на 500 звёзд в Telegram -->
+    <section id="profile-poll" class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Профиль и голосование</h2>
+          <p class="section-sub">Настрой свой профиль бойца и проголосуй за турнир на 500 звёзд в Telegram</p>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <!-- Блок профиля -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3>🎮 Профиль бойца</h3>
+            <span class="tag-pill" id="googleStatusBadge">Гость</span>
+          </div>
+
+          <div class="profile-preview">
+            <div class="profile-avatar-lg" id="previewAvatar">⚡</div>
+            <div>
+              <div style="font-weight: 700; font-size: 1.05rem; color: #fff;" id="previewNick">Новый боец</div>
+              <div style="font-size: 0.84rem; color: var(--neon);" id="previewTeam">Без команды</div>
+              <div style="font-size: 0.78rem; color: var(--text-muted);" id="previewGoogleEmail">Войди через Google в шапке для привязки аккаунта</div>
+            </div>
+          </div>
+
+          <form id="profileForm" class="form-grid">
+            <div class="field">
+              <label for="bsNick">Ник в Brawl Stars *</label>
+              <input type="text" id="bsNick" placeholder="Например, CetuS" required />
+            </div>
+
+            <div class="field">
+              <label for="bsTeam">Команда / Тег</label>
+              <input type="text" id="bsTeam" placeholder="Например, PiRaNiX" />
+            </div>
+
+            <div class="field">
+              <label for="bsTrophies">Кубки</label>
+              <input type="text" id="bsTrophies" placeholder="Например, 65 000" />
+            </div>
+
+            <div class="field">
+              <label for="bsRank">Ранг</label>
+              <select id="bsRank">
+                <option value="Pro">Pro</option>
+                <option value="Masters" selected>Masters</option>
+                <option value="Legendary III">Legendary III</option>
+                <option value="Legendary II">Legendary II</option>
+                <option value="Legendary I">Legendary I</option>
+                <option value="Mythic">Mythic</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="bsMain">Мейн боец</label>
+              <input type="text" id="bsMain" placeholder="Например, Рико, Брок, Джин, Карл..." />
+            </div>
+
+            <div class="field full" style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="submit" class="btn btn-primary btn-sm">Сохранить профиль</button>
+              <button type="button" class="btn btn-outline btn-sm" id="addToRosterBtn">Добавить в карточки игроков</button>
+            </div>
+          </form>
+
+          <div class="status-note" id="profileStatus"></div>
+        </div>
+
+        <!-- Блок голосования -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3>⭐ Голосование Telegram</h3>
+            <span class="tag-pill gold">500 звёзд • Brawl Stars</span>
+          </div>
+
+          <div class="poll-question">
+            Создаём турнир по Brawl Stars на 500 звёзд в Telegram?
+          </div>
+          <p class="poll-desc">
+            Выбери вариант ниже — результат сразу обновится. Если вошёл через Google, голос запишется за твоим профилем.
+          </p>
+
+          <div class="poll-options" id="pollOptions">
+            <button type="button" class="poll-option" data-option="yes">
+              <div class="poll-option-top">
+                <span>🔥 Да, запускаем турнир на 500 звёзд!</span>
+                <span class="poll-percent" id="pct-yes">0%</span>
+              </div>
+              <div class="poll-bar-bg">
+                <div class="poll-bar-fill" id="bar-yes" style="width: 0%;"></div>
+              </div>
+            </button>
+
+            <button type="button" class="poll-option" data-option="squad">
+              <div class="poll-option-top">
+                <span>👥 Да, уже собираю состав 3 на 3 + запасной</span>
+                <span class="poll-percent" id="pct-squad">0%</span>
+              </div>
+              <div class="poll-bar-bg">
+                <div class="poll-bar-fill" id="bar-squad" style="width: 0%;"></div>
+              </div>
+            </button>
+
+            <button type="button" class="poll-option" data-option="later">
+              <div class="poll-option-top">
+                <span>⏳ Пока подумаю / слежу за анонсом</span>
+                <span class="poll-percent" id="pct-later">0%</span>
+              </div>
+              <div class="poll-bar-bg">
+                <div class="poll-bar-fill" id="bar-later" style="width: 0%;"></div>
+              </div>
+            </button>
+          </div>
+
+          <div class="poll-footer">
+            <span id="totalVotesText">Всего голосов: 0</span>
+            <span id="userVoteText">Ваш голос: не выбран</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Карточки команд и игроков -->
+    <section id="teams" class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Команды и игроки</h2>
+          <p class="section-sub">Заявленные составы и профили бойцов ZOROL Cup</p>
+        </div>
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="teams-tab" id="teamsTabBtn">Команды (3)</button>
+          <button class="tab-btn" data-tab="players-tab" id="playersTabBtn">Игроки (6)</button>
+        </div>
+      </div>
+
+      <!-- Вкладка: Команды -->
+      <div id="teams-tab" class="tab-panel active">
+        <div class="teams-grid" id="teamsContainer"></div>
+      </div>
+
+      <!-- Вкладка: Игроки -->
+      <div id="players-tab" class="tab-panel">
+        <div class="players-grid" id="playersContainer"></div>
+      </div>
+    </section>
+
+    <!-- Финальный блок призыва к действию -->
+    <section id="register" class="container">
+      <div class="cta-banner">
+        <h2>Готовьте свои лучшие сетапы! 🔥</h2>
+        <p>
+          Следите за обновлениями в канале, собирайте состав из 3 основных бойцов и 1 запасного. Удачи на арене!
+        </p>
+        <a href="[Ссылка на форму регистрации]" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Заполнить форму регистрации</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 <span>ZOROL TIME</span> — Brawl Stars Tournament Hub</p>
+    </div>
+  </footer>
+
+  <script>
+    const GOOGLE_CLIENT_ID = "572793913050-bkuv2htkct8ve7fv8jbgb9foptsbg3r5.apps.googleusercontent.com";
+    const GOOGLE_USER_KEY = "zorol_google_user";
+    const PLAYER_PROFILE_KEY = "zorol_player_profile";
+    const CUSTOM_PLAYERS_KEY = "zorol_custom_players";
+    const POLL_VOTES_KEY = "zorol_poll_500_stars_votes";
+    const POLL_USER_CHOICE_KEY = "zorol_poll_500_stars_user_choice";
+
+    const authBox = document.getElementById("authBox");
+    const defaultAuthMarkup = authBox.innerHTML;
+
+    // Декодирование JWT с поддержкой кириллицы
+    function decodeJwtPayload(token) {
+      const base64Url = token.split(".")[1];
+      const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
+      const jsonPayload = decodeURIComponent(
+        atob(base64)
+          .split("")
+          .map(c => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
+          .join("")
+      );
+      return JSON.parse(jsonPayload);
+    }
+
+    function getSavedGoogleUser() {
+      try {
+        return JSON.parse(localStorage.getItem(GOOGLE_USER_KEY) || "null");
+      } catch {
+        return null;
+      }
+    }
+
+    function updateProfileGoogleState() {
+      const gUser = getSavedGoogleUser();
+      const badge = document.getElementById("googleStatusBadge");
+      const emailEl = document.getElementById("previewGoogleEmail");
+      if (gUser) {
+        badge.textContent = "Google подключён";
+        badge.classList.remove("gold");
+        emailEl.textContent = `Google: ${gUser.name} (${gUser.email})`;
+      } else {
+        badge.textContent = "Гость";
+        emailEl.textContent = "Войди через Google в шапке для привязки аккаунта";
+      }
+      renderProfilePreview();
+    }
+
+    function renderLoggedInUser(user) {
+      authBox.innerHTML = `
+        <div class="user-chip" title="${user.email}">
+          <img src="${user.picture}" alt="${user.name}" referrerpolicy="no-referrer" />
+          <span class="user-name">${user.name}</span>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="logoutBtn">Выйти</button>
+      `;
+      document.getElementById("logoutBtn").addEventListener("click", handleGoogleLogout);
+      updateProfileGoogleState();
+    }
+
+    window.handleGoogleLogin = function(response) {
+      try {
+        const payload = decodeJwtPayload(response.credential);
+        const user = {
+          name: payload.name || "Игрок",
+          email: payload.email || "",
+          picture: payload.picture || ""
+        };
+        localStorage.setItem(GOOGLE_USER_KEY, JSON.stringify(user));
+        renderLoggedInUser(user);
+      } catch (err) {
+        console.error("Ошибка проверки токена Google:", err);
+      }
+    };
+
+    function handleGoogleLogout() {
+      localStorage.removeItem(GOOGLE_USER_KEY);
+      if (window.google && google.accounts && google.accounts.id) {
+        google.accounts.id.disableAutoSelect();
+      }
+      authBox.innerHTML = defaultAuthMarkup;
+      if (window.google && google.accounts && google.accounts.id) {
+        google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          callback: window.handleGoogleLogin,
+          auto_prompt: false
+        });
+        google.accounts.id.renderButton(
+          authBox.querySelector(".g_id_signin"),
+          { type: "standard", theme: "filled_black", size: "medium", shape: "pill", text: "signin_with" }
+        );
+      }
+      updateProfileGoogleState();
+    }
+
+    // ДАННЫЕ КОМАНД
+    const teamsData = [
+      {
+        name: "GREEN VIPERS",
+        tag: "#GVP",
+        logo: "GV",
+        roster: [
+          { nick: "ZorolKing", role: "Капитан / Мид" },
+          { nick: "NeonSniper", role: "Лейн (Дальник)" },
+          { nick: "ToxicRush", role: "Лейн (Агро)" },
+          { nick: "ShadowSub", role: "Запасной", sub: true }
+        ]
+      },
+      {
+        name: "ACID SQUAD",
+        tag: "#ACD",
+        logo: "AS",
+        roster: [
+          { nick: "Krypton", role: "Капитан / Мид" },
+          { nick: "VenomX", role: "Лейн" },
+          { nick: "PulseBS", role: "Лейн" },
+          { nick: "ZeroCool", role: "Запасной", sub: true }
+        ]
+      },
+      {
+        name: "DARK MATRIX",
+        tag: "#DMX",
+        logo: "DM",
+        roster: [
+          { nick: "CyberWolf", role: "Капитан / Лейн" },
+          { nick: "Vortex", role: "Мид" },
+          { nick: "BladeRunner", role: "Агро" },
+          { nick: "Echo7", role: "Запасной", sub: true }
+        ]
+      }
+    ];
+
+    // БАЗОВЫЕ ДАННЫЕ ИГРОКОВ
+    const basePlayersData = [
+      { nick: "ZorolKing", team: "GREEN VIPERS", avatar: "⚡", trophies: "68 400", rank: "Masters", main: "Рико" },
+      { nick: "NeonSniper", team: "GREEN VIPERS", avatar: "🎯", trophies: "61 200", rank: "Legendary III", main: "Брок" },
+      { nick: "ToxicRush", team: "GREEN VIPERS", avatar: "🔥", trophies: "59 800", rank: "Legendary II", main: "Мелоди" },
+      { nick: "Krypton", team: "ACID SQUAD", avatar: "☠️", trophies: "64 100", rank: "Masters", main: "Джин" },
+      { nick: "VenomX", team: "ACID SQUAD", avatar: "🐍", trophies: "57 500", rank: "Legendary I", main: "Бастер" },
+      { nick: "CyberWolf", team: "DARK MATRIX", avatar: "🐺", trophies: "62 900", rank: "Legendary III", main: "Карл" }
+    ];
+
+    function getCustomPlayers() {
+      try {
+        return JSON.parse(localStorage.getItem(CUSTOM_PLAYERS_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCustomPlayers(list) {
+      localStorage.setItem(CUSTOM_PLAYERS_KEY, JSON.stringify(list));
+    }
+
+    // Рендер команд
+    const teamsContainer = document.getElementById("teamsContainer");
+    teamsContainer.innerHTML = teamsData.map(team => `
+      <div class="team-card">
+        <div class="team-top">
+          <div class="team-logo">${team.logo}</div>
+          <div class="team-meta">
+            <h3>${team.name}</h3>
+            <span class="team-tag">${team.tag} • 3+1</span>
+          </div>
+        </div>
+        <div class="roster-list">
+          ${team.roster.map(p => `
+            <div class="roster-item">
+              <span class="roster-name">${p.nick}</span>
+              <span class="roster-role ${p.sub ? 'sub' : ''}">${p.role}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+
+    // Рендер игроков (базовые + добавленные из профиля)
+    const playersContainer = document.getElementById("playersContainer");
+    const playersTabBtn = document.getElementById("playersTabBtn");
+
+    function renderPlayers() {
+      const custom = getCustomPlayers();
+      const allPlayers = [...custom, ...basePlayersData];
+      playersTabBtn.textContent = `Игроки (${allPlayers.length})`;
+
+      playersContainer.innerHTML = allPlayers.map(p => {
+        const avatarHtml = p.photoUrl
+          ? `<img src="${p.photoUrl}" alt="${p.nick}" referrerpolicy="no-referrer" />`
+          : (p.avatar || "⚡");
+
+        return `
+          <div class="player-card ${p.isCustom ? 'custom-badge' : ''}">
+            <div class="player-header">
+              <div class="player-avatar">${avatarHtml}</div>
+              <div class="player-info">
+                <h3>${p.nick}</h3>
+                <div class="player-team">${p.team || "Свободный агент"}${p.isCustom ? " • Ваш профиль" : ""}</div>
+              </div>
+            </div>
+            <div class="player-stats">
+              <div class="stat-box">
+                <div class="stat-label">Кубки</div>
+                <div class="stat-val">${p.trophies || "—"}</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Ранг</div>
+                <div class="stat-val">${p.rank || "Masters"}</div>
+              </div>
+            </div>
+            <div class="main-brawler">
+              <span>Мейн боец:</span>
+              <b>${p.main || "Рико"}</b>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Логика профиля бойца
+    const profileForm = document.getElementById("profileForm");
+    const bsNickInput = document.getElementById("bsNick");
+    const bsTeamInput = document.getElementById("bsTeam");
+    const bsTrophiesInput = document.getElementById("bsTrophies");
+    const bsRankSelect = document.getElementById("bsRank");
+    const bsMainInput = document.getElementById("bsMain");
+    const profileStatus = document.getElementById("profileStatus");
+    const addToRosterBtn = document.getElementById("addToRosterBtn");
+
+    function getProfileData() {
+      try {
+        return JSON.parse(localStorage.getItem(PLAYER_PROFILE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function renderProfilePreview() {
+      const prof = getProfileData();
+      const gUser = getSavedGoogleUser();
+      const nick = (prof.nick || "").trim() || (gUser ? gUser.name : "Новый боец");
+      const team = (prof.team || "").trim() || "Без команды";
+      const avatarBox = document.getElementById("previewAvatar");
+
+      if (gUser && gUser.picture) {
+        avatarBox.innerHTML = `<img src="${gUser.picture}" alt="${nick}" referrerpolicy="no-referrer" />`;
+      } else {
+        avatarBox.textContent = "⚡";
+      }
+
+      document.getElementById("previewNick").textContent = nick;
+      document.getElementById("previewTeam").textContent =
+        `${team} • ${prof.rank || "Masters"} • Мейн: ${prof.main || "не указан"}`;
+    }
+
+    profileForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nick = bsNickInput.value.trim();
+      if (!nick) {
+        profileStatus.textContent = "Укажи ник в Brawl Stars.";
+        return;
+      }
+      const data = {
+        nick,
+        team: bsTeamInput.value.trim(),
+        trophies: bsTrophiesInput.value.trim(),
+        rank: bsRankSelect.value,
+        main: bsMainInput.value.trim()
+      };
+      localStorage.setItem(PLAYER_PROFILE_KEY, JSON.stringify(data));
+      renderProfilePreview();
+      profileStatus.textContent = "Профиль сохранён!";
+    });
+
+    addToRosterBtn.addEventListener("click", () => {
+      const nick = bsNickInput.value.trim() || getProfileData().nick || "";
+      if (!nick) {
+        profileStatus.textContent = "Сначала введи ник в Brawl Stars.";
+        return;
+      }
+      const gUser = getSavedGoogleUser();
+      const newCard = {
+        nick,
+        team: bsTeamInput.value.trim() || "Свободный агент",
+        avatar: "⚡",
+        photoUrl: gUser && gUser.picture ? gUser.picture : "",
+        trophies: bsTrophiesInput.value.trim() || "50 000",
+        rank: bsRankSelect.value,
+        main: bsMainInput.value.trim() || "Рико",
+        isCustom: true
+      };
+
+      const existing = getCustomPlayers().filter(item => item.nick.toLowerCase() !== nick.toLowerCase());
+      saveCustomPlayers([newCard, ...existing]);
+      renderPlayers();
+      profileStatus.textContent = `Карточка бойца «${nick}» добавлена в раздел «Игроки»!`;
+    });
+
+    // Логика голосования за турнир на 500 звёзд в Telegram
+    const OPTION_LABELS = {
+      yes: "🔥 Да, запускаем турнир на 500 звёзд!",
+      squad: "👥 Да, уже собираю состав 3 на 3 + запасной",
+      later: "⏳ Пока подумаю / слежу за анонсом"
+    };
+
+    function getVotes() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(POLL_VOTES_KEY) || "null");
+        if (parsed && typeof parsed.yes === "number") return parsed;
+      } catch {}
+      return { yes: 0, squad: 0, later: 0 };
+    }
+
+    function saveVotes(votes) {
+      localStorage.setItem(POLL_VOTES_KEY, JSON.stringify(votes));
+    }
+
+    function renderPoll() {
+      const votes = getVotes();
+      const userChoice = localStorage.getItem(POLL_USER_CHOICE_KEY);
+      const total = (votes.yes || 0) + (votes.squad || 0) + (votes.later || 0);
+
+      ["yes", "squad", "later"].forEach(key => {
+        const count = votes[key] || 0;
+        const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+        document.getElementById(`pct-${key}`).textContent = `${pct}% (${count})`;
+        document.getElementById(`bar-${key}`).style.width = `${pct}%`;
+
+        const btn = document.querySelector(`.poll-option[data-option="${key}"]`);
+        btn.classList.toggle("selected", userChoice === key);
+      });
+
+      document.getElementById("totalVotesText").textContent = `Всего голосов: ${total}`;
+      const gUser = getSavedGoogleUser();
+      const voterSuffix = gUser ? ` (${gUser.name})` : "";
+      document.getElementById("userVoteText").textContent = userChoice
+        ? `Ваш голос${voterSuffix}: ${OPTION_LABELS[userChoice]}`
+        : `Ваш голос${voterSuffix}: не выбран`;
+    }
+
+    document.querySelectorAll(".poll-option").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const chosen = btn.dataset.option;
+        const votes = getVotes();
+        const prevChoice = localStorage.getItem(POLL_USER_CHOICE_KEY);
+
+        if (prevChoice === chosen) return;
+        if (prevChoice && votes[prevChoice] > 0) {
+          votes[prevChoice] -= 1;
+        }
+        votes[chosen] = (votes[chosen] || 0) + 1;
+        localStorage.setItem(POLL_USER_CHOICE_KEY, chosen);
+        saveVotes(votes);
+        renderPoll();
+      });
+    });
+
+    // Переключение вкладок
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.classList.remove("active"));
+        tabPanels.forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Инициализация сохранённых данных при загрузке
+    (function initPage() {
+      const savedGoogle = getSavedGoogleUser();
+      if (savedGoogle) {
+        renderLoggedInUser(savedGoogle);
+      }
+
+      const savedProf = getProfileData();
+      if (savedProf.nick) bsNickInput.value = savedProf.nick;
+      if (savedProf.team) bsTeamInput.value = savedProf.team;
+      if (savedProf.trophies) bsTrophiesInput.value = savedProf.trophies;
+      if (savedProf.rank) bsRankSelect.value = savedProf.rank;
+      if (savedProf.main) bsMainInput.value = savedProf.main;
+
+      updateProfileGoogleState();
+      renderPlayers();
+      renderPoll();
+    })();
+  </script>
+</body>
+</html>
